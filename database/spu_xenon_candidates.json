@@ -1,0 +1,1118 @@
+{
+  "schema_version": 1,
+  "source": {
+    "spu": {
+      "project": "ps3recomp",
+      "document": "docs/SPU_LIFTER.md",
+      "url": "https://github.com/sp00nznet/ps3recomp/blob/master/docs/SPU_LIFTER.md",
+      "coverage_note": "Mnemonics listed as implemented by the lifter phases documented in this source. This does not assert Xbox 360 equivalents."
+    },
+    "xenon": {
+      "project": "XenonRecomp",
+      "file": "XenonRecomp/recompiler.cpp",
+      "url": "https://github.com/hedge-dev/XenonRecomp/blob/master/XenonRecomp/recompiler.cpp",
+      "extraction": "PPC_INST identifiers appearing in case labels"
+    }
+  },
+  "target_architecture": "Xbox 360 Xenon / VMX128",
+  "mapping_status": "unreviewed",
+  "status_definitions": {
+    "equivalent": "Equivalent behavior verified.",
+    "partial": "Requires additional operations or adaptation.",
+    "unsupported": "No suitable Xenon implementation identified.",
+    "unreviewed": "Not yet analyzed."
+  },
+  "xenon_vector_candidate_pool": [
+    "LVEWX",
+    "LVEWX128",
+    "LVLX",
+    "LVLX128",
+    "LVRX",
+    "LVRX128",
+    "LVSL",
+    "LVSR",
+    "LVX",
+    "LVX128",
+    "STVEHX",
+    "STVEWX",
+    "STVEWX128",
+    "STVLX",
+    "STVLX128",
+    "STVRX",
+    "STVRX128",
+    "STVX",
+    "STVX128",
+    "VADDFP",
+    "VADDFP128",
+    "VADDSHS",
+    "VADDUBM",
+    "VADDUBS",
+    "VADDUHM",
+    "VADDUWM",
+    "VADDUWS",
+    "VAND",
+    "VAND128",
+    "VANDC128",
+    "VAVGSB",
+    "VAVGSH",
+    "VAVGUB",
+    "VCFPSXWS128",
+    "VCFSX",
+    "VCFUX",
+    "VCMPBFP",
+    "VCMPBFP128",
+    "VCMPEQFP",
+    "VCMPEQFP128",
+    "VCMPEQUB",
+    "VCMPEQUW",
+    "VCMPEQUW128",
+    "VCMPGEFP",
+    "VCMPGEFP128",
+    "VCMPGTFP",
+    "VCMPGTFP128",
+    "VCMPGTUB",
+    "VCMPGTUH",
+    "VCSXWFP128",
+    "VCTSXS",
+    "VCUXWFP128",
+    "VEXPTEFP",
+    "VEXPTEFP128",
+    "VLOGEFP",
+    "VLOGEFP128",
+    "VMADDCFP128",
+    "VMADDFP",
+    "VMADDFP128",
+    "VMAXFP",
+    "VMAXFP128",
+    "VMAXSW",
+    "VMINFP",
+    "VMINFP128",
+    "VMRGHB",
+    "VMRGHH",
+    "VMRGHW",
+    "VMRGHW128",
+    "VMRGLB",
+    "VMRGLH",
+    "VMRGLW",
+    "VMRGLW128",
+    "VMSUM3FP128",
+    "VMSUM4FP128",
+    "VMULFP128",
+    "VNMSUBFP",
+    "VNMSUBFP128",
+    "VOR",
+    "VOR128",
+    "VPERM",
+    "VPERM128",
+    "VPERMWI128",
+    "VPKD3D128",
+    "VPKSHUS",
+    "VPKSHUS128",
+    "VREFP",
+    "VREFP128",
+    "VRFIM",
+    "VRFIM128",
+    "VRFIN",
+    "VRFIN128",
+    "VRFIZ",
+    "VRFIZ128",
+    "VRLIMI128",
+    "VRSQRTEFP",
+    "VRSQRTEFP128",
+    "VSEL",
+    "VSLB",
+    "VSLDOI",
+    "VSLDOI128",
+    "VSLW",
+    "VSLW128",
+    "VSPLTB",
+    "VSPLTH",
+    "VSPLTISB",
+    "VSPLTISW",
+    "VSPLTISW128",
+    "VSPLTW",
+    "VSPLTW128",
+    "VSR",
+    "VSRAW",
+    "VSRAW128",
+    "VSRW",
+    "VSRW128",
+    "VSUBFP",
+    "VSUBFP128",
+    "VSUBSWS",
+    "VSUBUBS",
+    "VSUBUHM",
+    "VUPKD3D128",
+    "VUPKHSB",
+    "VUPKHSB128",
+    "VUPKHSH",
+    "VUPKHSH128",
+    "VUPKLSB",
+    "VUPKLSB128",
+    "VUPKLSH",
+    "VUPKLSH128",
+    "VXOR",
+    "VXOR128"
+  ],
+  "instructions": [
+    {
+      "instruction": "il",
+      "category": "immediates",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ila",
+      "category": "immediates",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ilh",
+      "category": "immediates",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ilhu",
+      "category": "immediates",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "iohl",
+      "category": "immediates",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "a",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "sf",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ah",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "sfh",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ai",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ahi",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "sfi",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "sfhi",
+      "category": "integer",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpy",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpyu",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpyi",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpyh",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpyhh",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpys",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "mpyui",
+      "category": "multiply",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "and",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "or",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "xor",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "nand",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "nor",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "andc",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "orc",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "andi",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ori",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "xori",
+      "category": "logic",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceq",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceqh",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceqb",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cgt",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cgth",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cgtb",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgt",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgth",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgtb",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceqi",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cgti",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgti",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceqbi",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "ceqhi",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgtbi",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clgthi",
+      "category": "compare",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "clz",
+      "category": "bit_ops",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cntb",
+      "category": "bit_ops",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "gb",
+      "category": "bit_ops",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "gbh",
+      "category": "bit_ops",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cg",
+      "category": "bit_ops",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "selb",
+      "category": "select_shuffle",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shufb",
+      "category": "select_shuffle",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shli",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlhi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "roti",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rothi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotmi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotmai",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotmhi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlqbyi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqbyi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shl",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlh",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rot",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "roth",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlqbi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqbi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlqby",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqby",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlqbybi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqbybi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotmahi",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "shlqbii",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqbii",
+      "category": "shift_rotate",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fa",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fs",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fm",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fma",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fms",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fnms",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fceq",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fcgt",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fcmeq",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fcmgt",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "frsqest",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fscrrd",
+      "category": "floating_point",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "lqd",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "stqd",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "lqa",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "stqa",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "lqx",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "stqx",
+      "category": "memory",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "br",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "bra",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brsl",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brasl",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brnz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brhz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "brhnz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "bi",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "bisl",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "biz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "binz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "bihz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "bihnz",
+      "category": "branches",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cbd",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "chd",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cwd",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cdd",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cbx",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "chx",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cwx",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "cdx",
+      "category": "constant_generators",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fsmbi",
+      "category": "form_select_masks",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fsm",
+      "category": "form_select_masks",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fsmh",
+      "category": "form_select_masks",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "fsmb",
+      "category": "form_select_masks",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotm",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotma",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rothm",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rothma",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rothmi",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqmbi",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqmby",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqmbybi",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqmbii",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "rotqmbyi",
+      "category": "rotate_mask",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "stop",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "nop",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "lnop",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "sync",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "dsync",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "hbr",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "hbra",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    },
+    {
+      "instruction": "hbrr",
+      "category": "control",
+      "status": "unreviewed",
+      "xenon_candidates": [],
+      "notes": "Semantic equivalence not yet analyzed."
+    }
+  ]
+}

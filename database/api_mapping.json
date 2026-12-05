@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "apis": {
+    "filesystem": {
+      "sys_fs_open": {
+        "target": "CreateFile",
+        "status": "needs_adapter",
+        "description": "Open a file"
+      },
+      "sys_fs_read": {
+        "target": "ReadFile",
+        "status": "needs_adapter",
+        "description": "Read file contents"
+      },
+      "sys_fs_write": {
+        "target": "WriteFile",
+        "status": "needs_adapter",
+        "description": "Write file contents"
+      }
+    },
+    "threading": {
+      "sys_ppu_thread_create": {
+        "target": "CreateThread",
+        "status": "needs_adapter",
+        "description": "Create a PPU thread"
+      }
+    }
+  }
+}

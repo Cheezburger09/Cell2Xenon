@@ -1,0 +1,17 @@
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.xex
+.vscode/
+.DS_Store
+
+# External reference repositories
+references/
+
+# Logs
+*.log
+log.txt

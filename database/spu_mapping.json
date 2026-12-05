@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source": {
+    "project": "ps3recomp",
+    "document": "docs/SPU_LIFTER.md",
+    "url": "https://github.com/sp00nznet/ps3recomp/blob/master/docs/SPU_LIFTER.md",
+    "coverage_note": "Mnemonics listed as implemented by the lifter phases documented in this source. This does not assert Xbox 360 equivalents."
+  },
+  "target_architecture": "Xbox 360 Xenon / VMX128",
+  "mapping_status": "source_coverage_only",
+  "groups": {
+    "immediates": ["il", "ila", "ilh", "ilhu", "iohl"],
+    "integer": ["a", "sf", "ah", "sfh", "ai", "ahi", "sfi", "sfhi"],
+    "multiply": ["mpy", "mpyu", "mpyi", "mpyh", "mpyhh", "mpys", "mpyui"],
+    "logic": ["and", "or", "xor", "nand", "nor", "andc", "orc", "andi", "ori", "xori"],
+    "compare": ["ceq", "ceqh", "ceqb", "cgt", "cgth", "cgtb", "clgt", "clgth", "clgtb", "ceqi", "cgti", "clgti", "ceqbi", "ceqhi", "clgtbi", "clgthi"],
+    "bit_ops": ["clz", "cntb", "gb", "gbh", "cg"],
+    "select_shuffle": ["selb", "shufb"],
+    "shift_rotate": ["shli", "shlhi", "roti", "rothi", "rotmi", "rotmai", "rotmhi", "shlqbyi", "rotqbyi", "shl", "shlh", "rot", "roth", "shlqbi", "rotqbi", "shlqby", "rotqby", "shlqbybi", "rotqbybi", "rotmahi", "shlqbii", "rotqbii"],
+    "floating_point": ["fa", "fs", "fm", "fma", "fms", "fnms", "fceq", "fcgt", "fcmeq", "fcmgt", "frsqest", "fscrrd"],
+    "memory": ["lqd", "stqd", "lqa", "stqa", "lqx", "stqx"],
+    "branches": ["br", "bra", "brsl", "brasl", "brz", "brnz", "brhz", "brhnz", "bi", "bisl", "biz", "binz", "bihz", "bihnz"],
+    "constant_generators": ["cbd", "chd", "cwd", "cdd", "cbx", "chx", "cwx", "cdx"],
+    "form_select_masks": ["fsmbi", "fsm", "fsmh", "fsmb"],
+    "rotate_mask": ["rotm", "rotma", "rothm", "rothma", "rothmi", "rotqmbi", "rotqmby", "rotqmbybi", "rotqmbii", "rotqmbyi"],
+    "control": ["stop", "nop", "lnop", "sync", "dsync", "hbr", "hbra", "hbrr"]
+  },
+  "notes": [
+    "This is a source-coverage inventory, not an instruction translation table for Xenon.",
+    "Xbox 360 equivalents, semantic differences, and adapter requirements must be researched and validated separately.",
+    "fscrrd is documented as a stub returning zero because the SPU floating-point status model is not implemented.",
+    "Branch lifting behavior and dropped branch hints are documented in ps3recomp; validate behavior before porting it to Cell2Xenon."
+  ]
+}
