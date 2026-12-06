@@ -85,3 +85,24 @@ add_test(
     NAME ppu_to_xenon_test
     COMMAND ppu_to_xenon_test
 )
+
+add_library(cell2xenon_elf
+    src/elf/elf_reader.cpp
+)
+
+target_include_directories(cell2xenon_elf
+    PUBLIC include
+)
+
+add_executable(elf_reader_test
+    tests/elf/elf_reader_test.cpp
+)
+
+target_link_libraries(elf_reader_test
+    PRIVATE cell2xenon_elf
+)
+
+add_test(
+    NAME elf_reader_test
+    COMMAND elf_reader_test
+)
