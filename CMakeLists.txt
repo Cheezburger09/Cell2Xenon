@@ -106,3 +106,28 @@ add_test(
     NAME elf_reader_test
     COMMAND elf_reader_test
 )
+
+add_library(cell2xenon_symbol_resolver
+    src/elf/symbol_resolver.cpp
+)
+
+target_include_directories(cell2xenon_symbol_resolver
+    PUBLIC include
+)
+
+target_link_libraries(cell2xenon_symbol_resolver
+    PUBLIC cell2xenon_elf
+)
+
+add_executable(symbol_resolver_test
+    tests/elf/symbol_resolver_test.cpp
+)
+
+target_link_libraries(symbol_resolver_test
+    PRIVATE cell2xenon_symbol_resolver
+)
+
+add_test(
+    NAME symbol_resolver_test
+    COMMAND symbol_resolver_test
+)
