@@ -74,7 +74,9 @@ int main() {
     SectionHeader opd{};
     opd.file_offset=opd_offset;
     opd.size=48;
-    auto opd_result = parsed.value->parse_opd(opd,OpdFormat::ElfV1Descriptor64);
+    auto parsed_with_opd = ElfImage::parse(opd_bytes);
+    assert(parsed_with_opd);
+    auto opd_result = parsed_with_opd.value->parse_opd(opd,OpdFormat::ElfV1Descriptor64);
     assert(opd_result);
     assert(opd_result.value->size()==2);
     assert((*opd_result.value)[0].code==0x103f8);
