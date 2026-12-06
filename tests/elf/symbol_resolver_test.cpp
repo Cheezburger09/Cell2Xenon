@@ -59,9 +59,11 @@ std::vector<uint8_t> make_elf_with_function() {
     constexpr size_t string_table_offset = 136;
 
     const std::string strings("\0test_func\0", 11);
+    constexpr char section_names_data[] =
+        "\0.opd\0.symtab\0.strtab\0.shstrtab\0";
     const std::string section_names(
-        "\0.opd\0.symtab\0.strtab\0.shstrtab\0",
-        34
+        section_names_data,
+        sizeof(section_names_data) - 1
     );
 
     const size_t section_names_offset =
